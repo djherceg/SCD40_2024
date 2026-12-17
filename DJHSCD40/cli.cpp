@@ -1,5 +1,6 @@
 #include "cli.h"
 #include <WiFi.h>
+#include "WiFiManager.h"
 #include "config.h"
 #include "BIPApi.h"
 
@@ -49,12 +50,14 @@ void Cli::loop() {
         }
       } else if (cmd == "conn") {
         SPRINTF1("WIFI connecting to %s\n", ssid);
-        WiFi.begin(ssid, pass);
+        //WiFi.begin(ssid, pass);
+        WiFiManager::begin(ssid, pass);   // UPDATE: WiFiManager
       } else if (cmd == "info") {
         WiFi_Status(s);
         Serial.println(s);
       } else if (cmd == "woff") {
-        WiFi.disconnect();
+        //WiFi.disconnect();
+        WiFiManager::disconnect();        // UPDATE: WiFiManager
         Serial.println("WiFi disconnected");
       } else if (cmd == "show") {
         Serial.println("Config file:");
@@ -110,7 +113,8 @@ void Cli::WiFi_Status(String& s) {
   //Serial.print("WIFI STATUS ----------\n");
   //Serial.printf("SSID: %s, PASS: %s\n", ssid, pass);
   // Check WiFi status
-  wl_status_t status = WiFi.status();
+  //wl_status_t status = WiFi.status();
+  wl_status_t status = WiFiManager::status();     // UPDATE: WiFiManager
   switch (status) {
     case WL_IDLE_STATUS:
       //Serial.println("WiFi Status: Idle");
